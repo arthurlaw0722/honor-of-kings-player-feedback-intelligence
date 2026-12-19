@@ -4,7 +4,7 @@ import html
 from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
-from prepare_reviews import START, END, RULES
+from prepare_reviews import START, END, RULES, MARKETS
 
 ROOT=Path(__file__).resolve().parent
 DESCRIPTIONS={
@@ -37,24 +37,39 @@ def build():
     market_counts=Counter(r["storefront"] for r in reviews)
     lookup={r["sample_key"]:r for r in reviews}
     audits=read("audit.csv")
+    forum=read("forum_cases.csv")
+    if len({r["url"] for r in forum})!=len(forum) or any(not r["url"].startswith("https://www.reddit.com/r/honorofkings/comments/") for r in forum):
+        raise ValueError("Unexpected forum source")
+    forum_cards="".join(f'<article class="forum-case"><h3>{html.escape(r["theme"])}</h3><p>{html.escape(r["observation"])}</p><p class="muted">{html.escape(r["verification_needed"])}</p><a href="{html.escape(r["url"],quote=True)}">Read thread · {html.escape(r["posted"])}</a></article>' for r in forum)
     if len(lookup)!=len(reviews) or any(r["sample_key"] not in lookup for r in audits):
         raise ValueError("Duplicate or missing sample key")
     out=[]
-    for m in ("Combined","US","UK"):
+    for m in ("Combined",*(code for _,code,_,_ in MARKETS)):
         sample=[r for r in reviews if m=="Combined" or r["storefront"]==m]
         data=[(k,sum(int(r[k]) for r in sample)) for k in RULES]
-        out.append(f'<section data-market="{m}" {"hidden" if m!="Combined" else ""}><p class="muted">{len(sample)} reviews in scope</p><table><thead><tr><th scope="col">Signal</th><th scope="col">Mentions</th></tr></thead><tbody>')
+        data.sort(key=lambda kv:-kv[1])
+        out.append(f'<section data-market="{m}" {"hidden" if m!="Combined" else ""}><p class="muted">{len(sample)} reviews in scope</p><div class="review-bars" aria-label="Review mention counts">' + "".join(f'<div class="review-bar"><span>{DESCRIPTIONS[k]}</span><i aria-hidden="true"><b style="width:{100*count/len(sample):.2f}%"></b></i><strong>{count}/{len(sample)}</strong></div>' for k,count in data) + '</div><details><summary>Review counts table</summary><table><thead><tr><th scope="col">Signal</th><th scope="col">Mentions</th></tr></thead><tbody>')
         out.extend(f'<tr><th scope="row">{DESCRIPTIONS[k]}</th><td>{count} / {len(sample)}</td></tr>' for k,count in data)
-        out.append("</tbody></table></section>")
+        out.append("</tbody></table></details></section>")
     unit=lambda p,q: (100*p/q).quantize(Decimal(".001"),rounding=ROUND_HALF_UP)
     price_rows="".join(f"<tr><th scope='row'>{q:,}</th><td>${u:.2f}</td><td>£{b:.2f}</td><td>${unit(u,q):.3f}</td><td>£{unit(b,q):.3f}</td></tr>" for q,u,b in pricing(read("token_prices.csv")))
+    items=pricing(read("token_prices.csv"))
+    ratio=lambda price, tokens, base: float(100*(price/tokens)/base)
+    if not any(q==80 for q,_,_ in items):
+        raise ValueError("Missing 80-token reference tier")
+    base_us,base_uk=next((u/80,b/80) for q,u,b in items if q==80)
+    price_index=[(q,ratio(u,q,base_us),ratio(b,q,base_uk)) for q,u,b in items]
+    import json
     n=len(reviews)
+    markets="".join(f'<option value="{code}">{name} ({market_counts[code]:,})</option>' for _,code,name,_ in MARKETS)
+    counts=" · ".join(f'{code} {market_counts[code]:,}' for _,code,_,_ in MARKETS)
+    sources="".join(f'<li><a href="https://apps.apple.com/{market}/app/honor-of-kings/id1619254071">{name}</a>: {market_counts[code]:,} reviews, feed pages 1–{pages}. <a href="https://itunes.apple.com/{market}/rss/customerreviews/page=1/id=1619254071/sortby=mostrecent/json">Review feed</a></li>' for market,code,name,pages in MARKETS)
     html_doc=(ROOT/"dashboard_template.html").read_text(encoding="utf-8")
     replacements={
-      "@@N@@":str(n),"@@US@@":str(market_counts["US"]),"@@UK@@":str(market_counts["UK"]),
+      "@@N@@":f"{n:,}","@@MARKETS@@":markets,"@@MARKET_COUNTS@@":counts,"@@SOURCES@@":sources,
       "@@MM@@":str(sum(int(r["ranked_matchmaking"]) for r in reviews)),
       "@@FROM@@":str(START),"@@TO@@":str(END),"@@REVIEW_TABLES@@":"".join(out),
-      "@@AUDIT@@":audit_table(audits),"@@PRICE@@":price_rows,
+      "@@AUDIT@@":audit_table(audits),"@@FORUM@@":forum_cards,"@@FORUM_N@@":str(len(forum)),"@@PRICE@@":price_rows,"@@PRICE_INDEX@@":json.dumps(price_index),
     }
     for key,value in replacements.items():
         html_doc=html_doc.replace(key,value)
@@ -62,4 +77,6 @@ def build():
     return html_doc
 
 if __name__=="__main__":
-    (ROOT.parent/"index.html").write_text(build(),encoding="utf-8")
+    content=build()
+    for path in ("index.html","dashboard.html"):
+        (ROOT.parent/path).write_text(content,encoding="utf-8")

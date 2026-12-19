@@ -6,26 +6,35 @@
 <meta name="description" content="Ranked matchmaking, hero and skin feedback, and matched token price listings for Honor of Kings Global.">
 <style>
 :root{color-scheme:dark;--ink:#e9ebe7;--dim:#b4c1bc;--line:#3e5450;--accent:#eacd87}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#263a35 0%,#111b1d 570px);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:1000px;padding:32px 24px 62px;margin:auto}header{padding:19px 0 22px;border-top:2px solid var(--accent);border-bottom:1px solid var(--line)}nav{display:flex;gap:1.15rem;flex-wrap:wrap;margin-bottom:28px}nav span{margin-right:auto;font:600 14px/1.5 ui-monospace,monospace;letter-spacing:.10em}nav a,a{color:#f2d78b;text-underline-offset:.2em}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.13}h1{font-size:clamp(36px,8vw,70px);margin:15px 0}h2{font-size:clamp(26px,5vw,36px);margin:0 0 12px}p{max-width:75ch}.label{font:13px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--accent)}.muted,small{color:var(--dim)}section.block{border-bottom:1px solid var(--line);padding:27px 0}.jump{display:flex;gap:1.2rem;flex-wrap:wrap;margin:14px 0 0}button,select{padding:.45em .7em;border:1px solid #829593;background:#152525;color:var(--ink);font:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--accent);color:#18201d}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}.tabwrap{overflow-x:auto;max-width:100%;margin:10px 0}table{width:100%;border-collapse:collapse}th,td{padding:.52rem .5rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}thead th{color:var(--accent);font-weight:500}tbody th{font-weight:500}.audit table{min-width:640px}.queue table{min-width:605px}.prices table{min-width:530px}details{margin-top:18px}summary{cursor:pointer;color:var(--accent)}footer{margin-top:22px}label{display:inline-block;margin-right:.55em}@media(max-width:480px){main{padding:22px 16px 55px}nav span{width:100%}th,td{font-size:14px}.jump{gap:.7rem}} 
+
+.forum-case{padding:14px 0;border-top:1px solid var(--line)}.forum-case h3{margin:0;font-size:17px}.forum-case p{margin:.5rem 0}.evidence{display:flex;gap:clamp(.8rem,4vw,2.5rem);padding:16px 0 1px;margin:20px 0 14px;border-top:1px solid var(--line)}.evidence div{flex:1;min-width:0}.evidence b{display:block;color:#f5e4b0;font:normal clamp(29px,6.5vw,52px)/1 Georgia,serif}.evidence span{display:block;color:var(--dim);font-size:clamp(12px,2.9vw,15px);margin-top:5px}.review-bars{margin:8px 0 14px}.review-bar{display:grid;grid-template-columns:minmax(135px,1.15fr) minmax(45px,2.2fr) 65px;gap:11px;align-items:center;padding:8px 0;border-bottom:1px solid #334944}.review-bar>i{display:block;background:#283d39;height:9px}.review-bar b{display:block;height:100%;background:linear-gradient(90deg,#529989,#9dd4b7)}.review-bar:first-child b{background:linear-gradient(90deg,#a88646,#eacd87)}.review-bar strong{text-align:right;font:14px ui-monospace,monospace;color:#efe0b4}.chart{border-block:1px solid var(--line);margin:16px 0 7px;padding:.5rem 0}.chart svg{width:100%;height:auto;display:block;max-height:390px}.chart svg text{fill:#c5d0c9;font:13px system-ui,sans-serif}.chart svg .axis-label{fill:#edf0e9;font-weight:600}.chart svg .grid{stroke:#354f48;stroke-width:1}.chart svg .baseline{stroke:#879d92;stroke-dasharray:4 4}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;align-items:center;margin:7px 0 14px}.legend i{display:inline-block;width:10px;height:10px;margin-right:6px}.legend .gold{background:#ebcd87;border-radius:100%}.legend .mint{background:#7accae}.legend .blue{background:#a4bdef;transform:rotate(45deg)}@media(max-width:480px){.review-bar{grid-template-columns:minmax(125px,1fr) minmax(30px,.85fr) 57px;gap:8px;font-size:14px}.review-bar strong{font-size:12px}.chart svg text{font-size:16px}}
 </style>
 <main>
 <header>
-<nav><span>HONOR OF KINGS / PLAYER RESEARCH</span><a href="https://github.com/arthurlaw0722/honor-of-kings-player-feedback-intelligence">GitHub</a><a href="Honor-of-Kings-Player-Feedback.pdf">Original pilot PDF</a></nav>
-<div class="label">Independent study · Global edition</div>
+<nav><span>HONOR OF KINGS / PLAYER RESEARCH</span><a href="https://github.com/arthurlaw0722/honor-of-kings-player-feedback-intelligence">GitHub</a><a href="Honor-of-Kings-Player-Feedback.pdf">Pilot PDF · 100 reviews</a></nav>
+<div class="label">Independent study · Global edition · Visual edition</div>
 <h1>Player Feedback<br>Intelligence</h1>
 <p>Ranked queue experience, hero and cosmetic feedback, and App Store token pricing.</p>
-<p><strong>@@N@@ public reviews</strong> in a shared date window · <strong>6 matched token packs</strong> · <strong>3 simulated queue policies</strong></p>
-<div class="jump"><a href="#feedback">Player feedback</a><a href="#ranked">Ranked queues</a><a href="#pricing">Token pricing</a><a href="#method">Data notes</a></div>
+<div class="evidence"><div><b>@@N@@</b><span>App Store reviews · 8 storefronts</span></div><div><b>6</b><span>Matched token packs</span></div><div><b>3</b><span>Simulated queue policies</span></div></div>
+<div class="jump"><a href="#feedback">Player feedback</a><a href="#community">Forum cases</a><a href="#ranked">Ranked queues</a><a href="#pricing">Token pricing</a><a href="#method">Data notes</a></div>
 </header>
 <section class="block" id="feedback">
 <div class="label">Observed · Review text</div>
 <h2>What players talk about</h2>
 <p>Ranked or matchmaking language appeared in <strong>@@MM@@ of @@N@@</strong> reviews. That makes ranked experience worth investigating, but does not establish which matches were unfair.</p>
-<div aria-label="Filter review counts by storefront"><button type="button" data-select-market="Combined" aria-pressed="true">All reviews</button> <button type="button" data-select-market="US" aria-pressed="false">US</button> <button type="button" data-select-market="UK" aria-pressed="false">UK</button></div>
+<label for="review-market">App Store storefront</label><select id="review-market"><option value="Combined">All reviews (@@N@@)</option>@@MARKETS@@</select>
 @@REVIEW_TABLES@@
-<p class="muted">Multiple labels per review. Counts are keyword hits, not satisfaction scores. The US contributes @@US@@ reviews and the UK @@UK@@; these are storefronts, not verified player residence. Do not use this sample to rank markets or heroes.</p>
+<p class="muted">Multiple labels per review. Counts are keyword hits, not satisfaction scores. Sample sizes: @@MARKET_COUNTS@@. These are storefronts, not verified player residence. Do not use this sample to rank markets or heroes.</p>
 <p><strong>Heroes vs. skins:</strong> balance requests concern how a hero plays; design feedback concerns how the hero looks or sounds. Cosmetic price and top-up errors sit in separate categories. One spot-checked hero buff request escaped the keyword rules, so low or zero keyword counts should not be read as high satisfaction.</p>
-<details class="audit"><summary>Read the eight checked cases</summary><div class="tabwrap" tabindex="0"><table><thead><tr><th>Key</th><th>Theme</th><th>What the reviewer reported</th><th>What it does not prove</th></tr></thead><tbody>@@AUDIT@@</tbody></table></div></details>
-<p><strong>What the rules missed:</strong> one review describes cross-tier teams without using the words “rank gap.” One queue-time keyword hit concerns role selection, and the other describes perceived slower queues after a penalty without timing them. There is no measured wait in those two hits.</p>
+<details class="audit"><summary>Read the eight checked cases from the pilot</summary><div class="tabwrap" tabindex="0"><table><thead><tr><th>Key</th><th>Theme</th><th>What the reviewer reported</th><th>What it does not prove</th></tr></thead><tbody>@@AUDIT@@</tbody></table></div></details>
+<p><strong>What the rules missed:</strong> one review describes cross-tier teams without using the words “rank gap.” Of the two queue-time hits checked in the pilot, one concerned role selection and the other described perceived slower queues after a penalty. Neither had a measured wait.</p>
+</section>
+<section class="block" id="community">
+<div class="label">Qualitative · Public Reddit threads</div>
+<h2>What the forum adds</h2>
+<p>@@FORUM_N@@ selected r/HonorOfKings discussions add context on rank resets, party composition, hero reworks and cosmetic acquisition. These are examples, not a representative survey. They do not enter the App Store counts.</p>
+<details><summary>Open all @@FORUM_N@@ discussion cases</summary>@@FORUM@@</details>
+<p><strong>What to test first:</strong> log solo and premade queues separately and note season phase. A single “matchmaking dissatisfaction” count can't distinguish those explanations.</p>
 </section>
 <section class="block queue" id="ranked">
 <div class="label">Simulated · Not game telemetry</div>
@@ -33,7 +42,8 @@
 <p>Replay the same seeded stream under three queue rules. Each synthetic lobby holds ten solo players; teams are split to minimise the difference in their mean synthetic ratings. No disclosed or inferred Honor of Kings ranking formula is used.</p>
 <label for="queue-cadence">Arrival scenario</label><select id="queue-cadence"><option value="3">Busy</option><option value="6" selected>Normal</option><option value="10">Quiet</option></select>
 <p class="muted" id="queue-stats" aria-live="polite"></p>
-<div class="tabwrap" tabindex="0"><table><thead><tr><th>Policy</th><th>Games</th><th>Players matched</th><th>Median wait (s)</th><th>90th-percentile wait (s)</th><th>Median lobby rating spread</th><th>Median team mean gap</th></tr></thead><tbody id="queue-results"></tbody></table></div>
+<div class="chart" id="queue-chart"></div><p class="legend"><span><i class="gold"></i>Narrow</span><span><i class="mint"></i>Widen with wait</span><span><i class="blue"></i>Open</span></p>
+<details><summary>Exact simulation figures</summary><div class="tabwrap" tabindex="0"><table><thead><tr><th>Policy</th><th>Games</th><th>Players matched</th><th>Median wait (s)</th><th>90th-percentile wait (s)</th><th>Median lobby rating spread</th><th>Median team mean gap</th></tr></thead><tbody id="queue-results"></tbody></table></div></details>
 <p class="muted">Narrow: cap at 150 points. Widen with wait: 150 points, then 300 after the anchor has waited 45 seconds. Open: no cap. Waiting statistics cover successful matches only. Players still waiting at 20 minutes are excluded from percentiles and remain in the coverage denominator. The policies ignore roles, parties and latency, so the figures describe this replay, not actual play.</p>
 <p><strong>Visible rank, skill rating and Elo are different.</strong> For a usual two-player Elo-style example, a 100-point advantage maps to about a 64% expected score: 1 / (1 + 10<sup>−100/400</sup>). That illustrates what a rating difference can mean in a calibrated model. The simulation does not apply that formula to 5v5 wins, update ratings, or infer the game’s hidden rating.</p>
 <p><strong>To test it in-game:</strong> collect anonymised, self-observed attempts with wait, queue outcome, party size and visible rank spread where available. No observed match log is included. <a href="analysis/ranked_log_template.csv" download>Download the blank CSV</a> · <a href="https://github.com/arthurlaw0722/honor-of-kings-player-feedback-intelligence/blob/main/analysis/field_protocol.md">Sampling protocol</a></p>
@@ -42,23 +52,24 @@
 <div class="label">Observed · Storefront prices</div>
 <h2>Six like-for-like token packs</h2>
 <p>Same pack size, shown in each store's currency. The 80-token pack has a slightly lower listed cost per 100 than the larger shared packs in both stores. The observed price ladder does not offer a large-pack unit discount on these six listings.</p>
-<div class="tabwrap" tabindex="0"><table><thead><tr><th>Tokens</th><th>US listed (USD)</th><th>UK listed (GBP)</th><th>USD / 100 tokens</th><th>GBP / 100 tokens</th></tr></thead><tbody>@@PRICE@@</tbody></table></div>
+<div class="chart" id="price-chart"></div><p class="muted">US and UK overlap on this index; 100 is the 80-token pack within each storefront. Labels show deviation in unit cost, not an exchange-rate comparison.</p>
+<details><summary>Local prices and exact unit costs</summary><div class="tabwrap" tabindex="0"><table><thead><tr><th>Tokens</th><th>US listed (USD)</th><th>UK listed (GBP)</th><th>USD / 100 tokens</th><th>GBP / 100 tokens</th></tr></thead><tbody>@@PRICE@@</tbody></table></div></details>
 <p class="muted">Snapshot 19 December 2026. Unit values are rounded to three decimals. The display does not adjust for FX, country-specific taxes, promotions or affordability. Listed amounts are not checkout totals or proof of conversion, willingness to pay, channel acceptance or sales. <a href="https://apps.apple.com/us/app/honor-of-kings/id1619254071">US App Store</a> · <a href="https://apps.apple.com/gb/app/honor-of-kings/id1619254071">UK App Store</a></p>
 </section>
 <section class="block" id="method">
 <h2>Data notes</h2>
-<p>Recent-review feed pages 1–5 per storefront, de-duplicated by source review ID. The shared UTC window is <strong>@@FROM@@ to @@TO@@</strong> inclusive. Page boundaries outside that window are excluded. Returned results do not establish complete historical coverage. Text rules include English and some Chinese phrases plus an explicit Vietnamese top-up error phrase. Eight selected examples are qualitative checks, not a gold-labelled test set. No reviewer names or raw text are published.</p>
+<p>Recent-review feed pages from eight storefronts, de-duplicated by source review ID. The date filter is <strong>@@FROM@@ to @@TO@@</strong> UTC inclusive. Some feeds hit their page caps before the start date, so this is not a complete year of reviews or a like-for-like market comparison. Text rules are primarily English, with selected Chinese, Indonesian, Malay and Vietnamese terms; language-specific coverage is unmeasured. Eight selected pilot examples are qualitative checks, not a gold-labelled test set. No reviewer names or raw text are published.</p>
+<details><summary>App Store sources and sample counts</summary><ul>@@SOURCES@@</ul></details>
 </section>
 <footer><small>Independent portfolio research. Unaffiliated with Tencent, TiMi, Level Infinite or Apple.</small></footer>
 </main>
 <script>
-const controls=[...document.querySelectorAll("[data-select-market]")];
+const market=document.querySelector("#review-market");
 const panels=[...document.querySelectorAll("[data-market]")];
-for(const control of controls) control.addEventListener("click",()=>{
-  const active=control.dataset.selectMarket;
-  for(const button of controls)button.setAttribute("aria-pressed",String(button===control));
-  for(const panel of panels)panel.hidden=panel.dataset.market!==active;
-});
+function refreshMarket(){for(const panel of panels)panel.hidden=panel.dataset.market!==market.value;}
+market.addEventListener("change",refreshMarket);refreshMarket();
 </script>
+<script id="pack-index" type="application/json">@@PRICE_INDEX@@</script>
 <script src="analysis/queue_lab.js" defer></script>
+<script src="analysis/visuals-v3.js" defer></script>
 </html>

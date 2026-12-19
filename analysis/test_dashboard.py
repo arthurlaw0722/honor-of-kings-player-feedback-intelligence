@@ -8,11 +8,11 @@ from ranked_log import summarize
 class ContentTests(unittest.TestCase):
     def test_review_cutoff_and_scope(self):
         rows=read("reviews.csv")
-        self.assertEqual(len(rows),259)
-        self.assertEqual(len({r["sample_key"] for r in rows}),259)
-        self.assertEqual(sum(r["storefront"]=="UK" for r in rows),25)
+        self.assertEqual(len(rows),1201)
+        self.assertEqual(len({r["sample_key"] for r in rows}),1201)
+        self.assertEqual(sum(r["storefront"]=="UK" for r in rows),47)
         self.assertTrue(all(str(START)<=r["updated_utc"]<=str(END) for r in rows))
-        self.assertEqual(sum(int(r["ranked_matchmaking"]) for r in rows),95)
+        self.assertEqual(sum(int(r["ranked_matchmaking"]) for r in rows),365)
         self.assertNotIn("text",rows[0])
         self.assertNotIn("author",rows[0])
 
@@ -23,11 +23,14 @@ class ContentTests(unittest.TestCase):
 
     def test_render(self):
         h=build()
-        self.assertIn("95 of 259",h)
+        self.assertIn("365 of 1,201",h)
         self.assertIn("No observed match log",h)
         self.assertIn("Simulated · Not game telemetry",h)
-        self.assertEqual(h.count("data-market="),3)
+        self.assertEqual(h.count("data-market="),9)
         self.assertNotIn("@@",h)
+        self.assertEqual(h.count('class="forum-case"'),7)
+        self.assertIn("1,201",h)
+        self.assertIn('id="price-chart"',h)
 
     def test_ranked_log_censoring(self):
         hdr="queued_utc,wait_seconds,status,party_size,tier_spread,source\n"

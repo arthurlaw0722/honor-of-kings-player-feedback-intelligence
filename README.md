@@ -1,18 +1,32 @@
 # Honor of Kings: Player Feedback Intelligence
 
-**[Open dashboard](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/)** · [Original 100-review brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
+**[Open dashboard](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/dashboard.html)** · [Original 100-review brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
 
 Independent product analysis of Honor of Kings Global. The dashboard keeps three sources of evidence separate:
 
 | Evidence | What it shows |
 | --- | --- |
-| **259 public App Store reviews** | 95 contained ranked or matchmaking language. Eight spot checks illustrate concrete themes and keyword misses, including how queue language can mean a design trade-off rather than a timed wait. |
+| **1,201 App Store reviews** | 365 contained ranked or matchmaking language. Eight spot checks illustrate concrete themes and keyword misses, including how queue language can mean a design trade-off rather than a timed wait. |
+| **Seven public forum cases** | Selected r/HonorOfKings threads add context on party queues, season resets, hero balance and how skins are acquired. Excluded from review counts. |
 | **Six matched token packs** | US and UK listed prices, plus local-currency cost per 100 tokens. This is a listing snapshot, not a checkout or sales study. |
 | **Three simulated queue policies** | Identical synthetic arrivals replayed under tight, adaptive and open rating spreads. Compare match coverage, wait and lobby spread. No actual game telemetry or internal matchmaking formula is assumed. |
 
 ## Data
 
-Five recent-review feed pages were requested per storefront on 19 December 2026. Records were deduplicated by source review ID; the retained UTC window is **7 July–8 December 2026** (US: 234; UK: 25). Counts are keyword mentions, not sentiment or population estimates. The exported data omit usernames, source review IDs and original text. The checked cases are selected examples, not a representative evaluation set.
+Public Apple recent-review feeds were collected on 19 December 2026 and deduplicated by review ID. The retained UTC window is **1 January–8 December 2026**. Some storefronts hit the page cap before the start date; these are not complete matched cohorts. Counts are keyword mentions, not sentiment or population estimates. Derived rows omit usernames, source review IDs and original text. Rules are primarily English with selected Chinese, Malay, Indonesian and Vietnamese phrases. The eight checked review cases and seven forum cases are qualitative examples, not a validation set.
+
+| App Store | Reviews | Feed pages read |
+| --- | ---: | ---: |
+| [United States](https://apps.apple.com/us/app/honor-of-kings/id1619254071) | 387 | 1–8 |
+| [United Kingdom](https://apps.apple.com/gb/app/honor-of-kings/id1619254071) | 47 | 1–4 |
+| [Canada](https://apps.apple.com/ca/app/honor-of-kings/id1619254071) | 59 | 1–6 |
+| [Australia](https://apps.apple.com/au/app/honor-of-kings/id1619254071) | 57 | 1–6 |
+| [Singapore](https://apps.apple.com/sg/app/honor-of-kings/id1619254071) | 89 | 1–6 |
+| [Philippines](https://apps.apple.com/ph/app/honor-of-kings/id1619254071) | 181 | 1–6 |
+| [Malaysia](https://apps.apple.com/my/app/honor-of-kings/id1619254071) | 289 | 1–6 |
+| [Indonesia](https://apps.apple.com/id/app/honor-of-kings/id1619254071) | 92 | 1–3 |
+
+[Forum case notes and links](analysis/forum_cases.csv) are sampled by topic and paraphrased. They do not measure how common a complaint is.
 
 [Listings: US](https://apps.apple.com/us/app/honor-of-kings/id1619254071) · [UK](https://apps.apple.com/gb/app/honor-of-kings/id1619254071) · [Review feed: US](https://itunes.apple.com/us/rss/customerreviews/page=1/id=1619254071/sortby=mostrecent/json) · [UK](https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1619254071/sortby=mostrecent/json)
 
