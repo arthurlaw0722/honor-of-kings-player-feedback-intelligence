@@ -3,6 +3,8 @@ import csv
 import html
 from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP
+import json
+from drivers import review_contrasts, cheapest, low_stars
 from pathlib import Path
 from prepare_reviews import START, END, RULES, MARKETS
 
@@ -65,10 +67,37 @@ def build():
     markets="".join(f'<option value="{code}">{name} ({market_counts[code]:,})</option>' for _,code,name,_ in MARKETS)
     counts=" · ".join(f'{code} {market_counts[code]:,}' for _,code,_,_ in MARKETS)
     sources="".join(f'<li><a href="https://apps.apple.com/{market}/app/honor-of-kings/id1619254071">{name}</a>: {market_counts[code]:,} reviews, feed pages 1–{pages}. <a href="https://itunes.apple.com/{market}/rss/customerreviews/page=1/id=1619254071/sortby=mostrecent/json">Review feed</a></li>' for market,code,name,pages in MARKETS)
+    contrasts={flag:review_contrasts(reviews,flag) for flag in ("bots","solo_party","queue_wait")}
+    def frac(num,den):
+        return f"{num}/{den} ({100*num/den:.1f}%)"
+    diagnostic_rows="".join(
+        f'<tr><th scope="row">{name}</th>'
+        +"".join(f'<td>{frac(*t)}</td>' for t in out["raw"])
+        +"".join(f'<td>{p:.1f}%</td>' for p in out["adjusted"])+"</tr>"
+        for (flag,name),out in zip((("bots","Bot wording"),("solo_party","Solo or premade wording"),("queue_wait","Wait wording")),contrasts.values())
+    )
+    bot=contrasts["bots"]
+    ranked=[r for r in reviews if int(r["ranked_matchmaking"])]
+    ranked_low_bot=frac(*low_stars(ranked,"bots",True))
+    ranked_low_other=frac(*low_stars(ranked,"bots",False))
+    sensitivity=json.loads((ROOT/"sensitivity.json").read_text())
+    sensitivity_rows="".join(
+        f'<tr><th scope="row">{r["scenario"]}</th><td>{r["p90Narrow"]:g} → {r["p90Adaptive"]:g} s</td>'
+        f'<td>{r["pairedP90Drop"]:g} s</td><td>{r["spreadNarrow"]:g} → {r["spreadAdaptive"]:g}</td>'
+        f'<td>{r["coverageNarrow"]:.1f}% → {r["coverageAdaptive"]:.1f}%</td></tr>'
+        for r in sensitivity)
+    gbp=[(q,k) for q,_,k in items]
+    t1,t2=cheapest(1200,gbp),cheapest(1600,gbp)
     html_doc=(ROOT/"dashboard_template.html").read_text(encoding="utf-8")
     replacements={
       "@@N@@":f"{n:,}","@@MARKETS@@":markets,"@@MARKET_COUNTS@@":counts,"@@SOURCES@@":sources,
       "@@MM@@":str(sum(int(r["ranked_matchmaking"]) for r in reviews)),
+      "@@DIAGNOSTIC@@":diagnostic_rows, "@@STRATA_N@@":str(bot["common"]),
+      "@@RANK_BOT@@":frac(*bot["raw"][0]), "@@OTHER_BOT@@":frac(*bot["raw"][1]),
+      "@@NATUS_BOT@@":frac(*bot["no_us"][0]), "@@NATUS_OTHER@@":frac(*bot["no_us"][1]),
+      "@@LOW_WITH@@":ranked_low_bot,"@@LOW_WITHOUT@@":ranked_low_other,
+      "@@SENSITIVITY@@":sensitivity_rows,
+      "@@SKIN_COST_LO@@":f"{t1:.2f}", "@@SKIN_COST_HI@@":f"{t2:.2f}", "@@SKIN_COST_DELTA@@":f"{t2-t1:.2f}",
       "@@FROM@@":str(START),"@@TO@@":str(END),"@@REVIEW_TABLES@@":"".join(out),
       "@@AUDIT@@":audit_table(audits),"@@RANK_FORUM@@":discussion(forum[:4]),"@@HERO_FORUM@@":discussion(forum[4:5]),"@@PRICE_FORUM@@":discussion(forum[5:]), "@@BALANCE@@":str(sum(int(r["hero_balance"]) for r in reviews)), "@@SKINS@@":str(sum(int(r["skins"]) for r in reviews)),"@@PRICE@@":price_rows,"@@PRICE_INDEX@@":json.dumps(price_index),
     }
@@ -79,7 +108,7 @@ def build():
 
 if __name__=="__main__":
     content=build()
-    (ROOT.parent/"report.html").write_text(content,encoding="utf-8")
-    redirect='<!doctype html><html lang="en"><meta charset="utf-8"><title>Honor of Kings | Player Feedback Intelligence</title><meta http-equiv="refresh" content="0; url=report.html"><a href="report.html">Open the updated research report</a></html>'
-    for path in ("index.html","dashboard.html"):
+    (ROOT.parent/"findings.html").write_text(content,encoding="utf-8")
+    redirect='<!doctype html><html lang="en"><meta charset="utf-8"><title>Honor of Kings | Player Feedback Intelligence</title><meta http-equiv="refresh" content="0; url=findings.html"><a href="findings.html">Open the updated research report</a></html>'
+    for path in ("index.html","dashboard.html","report.html"):
         (ROOT.parent/path).write_text(redirect,encoding="utf-8")

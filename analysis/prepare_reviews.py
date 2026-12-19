@@ -22,7 +22,7 @@ RULES = {
     "payment_friction": r"(?:top[ -]?up|recharg|charg|purchas|pay(?:ment|ing)?|refund|充值|付款|支付).{0,42}(?:fail|error|problem|stuck|twice|not receiv|didn.t receiv|失败|失敗|不到账|不到賬|未到帳)|(?:fail|error|failed|problem).{0,30}(?:top[ -]?up|recharg|charg|purchas|payment)|lỗi\s+nạp\s+token|gagal\s+top[ -]?up|gagal\s+bayar",
 }
 PATTERNS={k:re.compile(v,re.I|re.S) for k,v in RULES.items()}
-FIELDS=("sample_key","storefront","updated_utc","stars","version",*RULES)
+FIELDS=("sample_key","storefront","updated_utc","stars","version","text_length_band",*RULES)
 
 def parse(folder):
     seen=set()
@@ -47,6 +47,7 @@ def parse(folder):
                 version=version if re.fullmatch(r"[0-9.]{1,24}",version) else ""
                 yield {"sample_key":f"{market}-{market_counts[market]:03}","storefront":market,
                        "updated_utc":str(day),"stars":int(get("im:rating")),"version":version,
+                       "text_length_band":"short" if len(combined)<120 else "mid" if len(combined)<400 else "long",
                        **{k:int(bool(p.search(combined))) for k,p in PATTERNS.items()}}, combined
 
 def main():

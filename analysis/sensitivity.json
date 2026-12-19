@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "Busy",
+    "seeds": 12,
+    "p90Narrow": 73,
+    "p90Adaptive": 45,
+    "pairedP90Drop": 27.5,
+    "fasterRuns": 12,
+    "spreadNarrow": 139,
+    "spreadAdaptive": 250,
+    "coverageNarrow": 97.19167321288296,
+    "coverageAdaptive": 98.6281723514373
+  },
+  {
+    "scenario": "Normal",
+    "seeds": 12,
+    "p90Narrow": 137.5,
+    "p90Adaptive": 62.5,
+    "pairedP90Drop": 76.5,
+    "fasterRuns": 12,
+    "spreadNarrow": 137.5,
+    "spreadAdaptive": 266,
+    "coverageNarrow": 94.38410044020733,
+    "coverageAdaptive": 97.0130770754904
+  },
+  {
+    "scenario": "Quiet",
+    "seeds": 12,
+    "p90Narrow": 224,
+    "p90Adaptive": 105,
+    "pairedP90Drop": 117,
+    "fasterRuns": 12,
+    "spreadNarrow": 136,
+    "spreadAdaptive": 263,
+    "coverageNarrow": 89.35830429732869,
+    "coverageAdaptive": 96
+  }
+]

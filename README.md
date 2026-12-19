@@ -1,6 +1,6 @@
 # Honor of Kings: Player Feedback Intelligence
 
-**[Open research report](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/report.html)** · [Original 100-review brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
+**[Open research report](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/findings.html)** · [Original 100-review brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
 
 Independent product analysis of Honor of Kings Global. The report organises App Store reviews, community examples and published prices around ranked queues, heroes and cosmetics. Quantitative counts and qualitative cases keep their own denominators:
 
@@ -36,9 +36,14 @@ Public Apple recent-review feeds were collected on 19 December 2026 and deduplic
 python3 analysis/build_dashboard.py
 python3 -m unittest discover -s analysis -v
 node analysis/queue_lab.test.js
+node analysis/replay_sensitivity.js  # optional: regenerate the fixed-seed simulation table
 ```
 
-Open `report.html` in a browser. The build uses Python 3.9+ and the standard library; Node is only needed for the simulation tests. The frozen derived datasets are under [analysis/](analysis/). The original pilot artifacts are kept at the repository root.
+Open `findings.html` in a browser. The build uses Python 3.9+ and the standard library; Node is only needed for the simulation tests. The frozen derived datasets are under [analysis/](analysis/). The original pilot artifacts are kept at the repository root.
+
+## How the findings were tested
+
+Ranked-tagged vs other reviews are compared by theme, both raw and standardised to a shared storefront / text-length mix. The queue experiment tests three arrival densities with 12 reproducible paired seeds at each density. The price sensitivity example uses a discrete least-cost repeat-pack calculation; token requirements are hypothetical, not measured draw outcomes.
 
 ## Ranked queue log
 

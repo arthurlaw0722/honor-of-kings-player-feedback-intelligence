@@ -1,6 +1,7 @@
 from decimal import Decimal
 from io import StringIO
 import unittest
+from drivers import review_contrasts, cheapest
 from build_dashboard import read, pricing, build
 from prepare_reviews import START, END
 from ranked_log import summarize
@@ -20,6 +21,15 @@ class ContentTests(unittest.TestCase):
         items=pricing(read("token_prices.csv"))
         self.assertEqual([x[0] for x in items],[23,80,240,400,800,1200])
         self.assertEqual(items[1],(80,Decimal("0.99"),Decimal("0.99")))
+
+    def test_diagnostic(self):
+        results=review_contrasts(read("reviews.csv"),"bots")
+        self.assertEqual(results["raw"],[(56,365),(70,836)])
+        self.assertEqual(results["common"],1153)
+        self.assertAlmostEqual(results["adjusted"][0],13.002564,places=4)
+        p=[(int(r["tokens"]),Decimal(r["listed_price"])) for r in read("token_prices.csv") if r["storefront"]=="UK"]
+        self.assertEqual(cheapest(1200,p),Decimal("14.85"))
+        self.assertEqual(cheapest(1600,p),Decimal("19.80"))
 
     def test_render(self):
         h=build()
