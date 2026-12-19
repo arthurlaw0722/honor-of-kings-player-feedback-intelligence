@@ -24,11 +24,15 @@ class ContentTests(unittest.TestCase):
     def test_render(self):
         h=build()
         self.assertIn("365 of 1,201",h)
-        self.assertIn("No observed match log",h)
-        self.assertIn("Simulated · Not game telemetry",h)
+        self.assertIn("No in-game match log",h)
+        self.assertIn("This is not game telemetry",h)
         self.assertEqual(h.count("data-market="),9)
         self.assertNotIn("@@",h)
-        self.assertEqual(h.count('class="forum-case"'),7)
+        self.assertEqual(h.count('https://www.reddit.com/r/honorofkings/comments/'),7)
+        self.assertIn("Wait time</b> starts",h)
+        self.assertIn("Tokens are the game’s virtual currency",h)
+        self.assertIn("Original",h.replace("original","Original"))
+        self.assertNotIn('id="community"',h)
         self.assertIn("1,201",h)
         self.assertIn('id="price-chart"',h)
 

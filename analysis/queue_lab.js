@@ -69,6 +69,11 @@ const QueueLab = (() => {
       // All strings come from hard-coded labels or numeric simulation output.
       return "<tr>"+fields.map((x,i)=>i===0?"<th scope=\"row\">"+x+"</th>":"<td>"+x+"</td>").join("")+"</tr>";
     }).join("");
+    const compare=typeof document==="undefined"?null:document.querySelector("#queue-comparison");
+    if(compare) {
+      const narrow=replay(all,POLICIES[0]), widen=replay(all,POLICIES[1]);
+      compare.textContent="Narrow → widen after 45 s: at the 90th percentile, wait changes from "+n(narrow.p90Wait)+" s to "+n(widen.p90Wait)+" s. Median lobby spread changes from "+n(narrow.medianSpread)+" to "+n(widen.medianSpread)+" rating points. Coverage: "+narrow.matched+"/"+all.length+" vs "+widen.matched+"/"+all.length+" players. These are simulated results, not game measurements.";
+    }
     stats.textContent=all.length+" simulated solo players over 20 minutes, replayed under each policy.";
   }
   return { POLICIES, quantile, stream, replay, render };

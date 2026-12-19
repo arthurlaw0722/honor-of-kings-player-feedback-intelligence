@@ -1,8 +1,8 @@
 # Honor of Kings: Player Feedback Intelligence
 
-**[Open dashboard](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/dashboard.html)** · [Original 100-review brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
+**[Open research report](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/report.html)** · [Original 100-review brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
 
-Independent product analysis of Honor of Kings Global. The dashboard keeps three sources of evidence separate:
+Independent product analysis of Honor of Kings Global. The report organises App Store reviews, community examples and published prices around ranked queues, heroes and cosmetics. Quantitative counts and qualitative cases keep their own denominators:
 
 | Evidence | What it shows |
 | --- | --- |
@@ -38,7 +38,7 @@ python3 -m unittest discover -s analysis -v
 node analysis/queue_lab.test.js
 ```
 
-Open `index.html` in a browser. The build uses Python 3.9+ and the standard library; Node is only needed for the simulation tests. The frozen derived datasets are under [analysis/](analysis/). The original pilot artifacts are kept at the repository root.
+Open `report.html` in a browser. The build uses Python 3.9+ and the standard library; Node is only needed for the simulation tests. The frozen derived datasets are under [analysis/](analysis/). The original pilot artifacts are kept at the repository root.
 
 ## Ranked queue log
 
@@ -48,4 +48,4 @@ Open `index.html` in a browser. The build uses Python 3.9+ and the standard libr
 python3 analysis/ranked_log.py path/to/your-observed-log.csv
 ```
 
-Unofficial portfolio work; not affiliated with the game developer, publisher or Apple.
+Cover: original, unofficial fan illustration. Unofficial portfolio work; not affiliated with the game developer, publisher or Apple.

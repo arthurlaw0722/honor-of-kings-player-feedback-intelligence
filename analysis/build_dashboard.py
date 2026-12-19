@@ -40,7 +40,8 @@ def build():
     forum=read("forum_cases.csv")
     if len({r["url"] for r in forum})!=len(forum) or any(not r["url"].startswith("https://www.reddit.com/r/honorofkings/comments/") for r in forum):
         raise ValueError("Unexpected forum source")
-    forum_cards="".join(f'<article class="forum-case"><h3>{html.escape(r["theme"])}</h3><p>{html.escape(r["observation"])}</p><p class="muted">{html.escape(r["verification_needed"])}</p><a href="{html.escape(r["url"],quote=True)}">Read thread · {html.escape(r["posted"])}</a></article>' for r in forum)
+    def discussion(items):
+        return "".join(f'<li>{html.escape(r["observation"])} <a href="{html.escape(r["url"],quote=True)}">Reddit · {html.escape(r["posted"])}</a></li>' for r in items)
     if len(lookup)!=len(reviews) or any(r["sample_key"] not in lookup for r in audits):
         raise ValueError("Duplicate or missing sample key")
     out=[]
@@ -69,7 +70,7 @@ def build():
       "@@N@@":f"{n:,}","@@MARKETS@@":markets,"@@MARKET_COUNTS@@":counts,"@@SOURCES@@":sources,
       "@@MM@@":str(sum(int(r["ranked_matchmaking"]) for r in reviews)),
       "@@FROM@@":str(START),"@@TO@@":str(END),"@@REVIEW_TABLES@@":"".join(out),
-      "@@AUDIT@@":audit_table(audits),"@@FORUM@@":forum_cards,"@@FORUM_N@@":str(len(forum)),"@@PRICE@@":price_rows,"@@PRICE_INDEX@@":json.dumps(price_index),
+      "@@AUDIT@@":audit_table(audits),"@@RANK_FORUM@@":discussion(forum[:4]),"@@HERO_FORUM@@":discussion(forum[4:5]),"@@PRICE_FORUM@@":discussion(forum[5:]), "@@BALANCE@@":str(sum(int(r["hero_balance"]) for r in reviews)), "@@SKINS@@":str(sum(int(r["skins"]) for r in reviews)),"@@PRICE@@":price_rows,"@@PRICE_INDEX@@":json.dumps(price_index),
     }
     for key,value in replacements.items():
         html_doc=html_doc.replace(key,value)
@@ -78,5 +79,7 @@ def build():
 
 if __name__=="__main__":
     content=build()
+    (ROOT.parent/"report.html").write_text(content,encoding="utf-8")
+    redirect='<!doctype html><html lang="en"><meta charset="utf-8"><title>Honor of Kings | Player Feedback Intelligence</title><meta http-equiv="refresh" content="0; url=report.html"><a href="report.html">Open the updated research report</a></html>'
     for path in ("index.html","dashboard.html"):
-        (ROOT.parent/path).write_text(content,encoding="utf-8")
+        (ROOT.parent/path).write_text(redirect,encoding="utf-8")
