@@ -1,0 +1,33 @@
+audit_id,sample_key,semantic_match,reason
+A01,MY-049,1,Explicit concern about matchmaking quality.
+A02,MY-191,1,Explicitly requests matchmaking improvements.
+A03,US-326,1,Describes mismatched ranks and solo versus party experiences.
+A04,CA-010,0,Reports client crashes rather than how lobbies are formed.
+A05,MY-207,1,Misspelt English phrase still refers to matching and teammate quality.
+A06,SG-070,1,Describes allocated teammates and perceived bots or mismatched opponents.
+A07,PH-043,1,Attributes teammate behaviour and quality to matchmaking.
+A08,US-223,1,Attributes poor teammate allocation to the matching system.
+A09,UK-037,0,General dislike without a claim about queue composition.
+A10,MY-145,1,Names matchmaking as a weakness in an otherwise positive review.
+A11,PH-056,0,Reports a chat-message bug.
+A12,MY-284,0,Complains about moderation of disruptive players without a matching claim.
+A13,US-325,0,Complains about abusive behaviour rather than team assignment.
+A14,MY-102,0,Reports a cosmetic download failure without a matching claim.
+A15,CA-043,0,Complains about rank resets and points rather than lobby selection.
+A16,US-375,1,Describes being matched with suspected bots and problematic opponents.
+A17,ID-057,0,General praise without a matchmaking claim.
+A18,US-368,1,Links perceived bot placement to competitive match quality.
+A19,MY-136,0,Claims wins and losses alternate without describing queue composition or allocation.
+A20,PH-155,0,General criticism of game and character originality.
+A21,PH-028,0,Concerns affordability of unlocking heroes.
+A22,UK-026,1,Directly complains about uneven teammate allocation.
+A23,UK-042,1,Uses Chinese matchmaking wording and describes apparent bots and teammate assignment.
+A24,AU-032,1,Describes new players being placed against experienced opponents.
+A25,MY-163,0,Generic bug complaint with no queue context.
+A26,US-180,0,Uses matching as context for complaints about behaviour and report penalties.
+A27,PH-073,1,Describes variable teammate quality in ranked solo matchmaking.
+A28,ID-014,1,Describes unbalanced matching and perceived bot placement.
+A29,PH-114,0,Concerns server lag rather than queue allocation.
+A30,CA-030,1,Brief comment explicitly attributes frequent losses to matching.
+A31,PH-119,1,Describes asymmetric role composition between assigned teams.
+A32,MY-103,1,Expressly alleges unfair matching even though the proposed mechanism is unverified.

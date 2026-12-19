@@ -1,6 +1,6 @@
 # Honor of Kings: Player Feedback Intelligence
 
-**[Open research report](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/findings.html)** · [Original 100-review brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
+**[Executive decision brief](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/decision.html)** · [Open research report](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/findings.html) · [Original 100-review brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
 
 Independent product analysis of Honor of Kings Global. The report organises App Store reviews, community examples and published prices around ranked queues, heroes and cosmetics. Quantitative counts and qualitative cases keep their own denominators:
 
@@ -34,6 +34,7 @@ Public Apple recent-review feeds were collected on 19 December 2026 and deduplic
 
 ```sh
 python3 analysis/build_dashboard.py
+python3 analysis/build_decision.py
 python3 -m unittest discover -s analysis -v
 node analysis/queue_lab.test.js
 node analysis/replay_sensitivity.js  # optional: regenerate the fixed-seed simulation table
