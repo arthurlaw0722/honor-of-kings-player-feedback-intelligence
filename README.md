@@ -1,6 +1,6 @@
 # Honor of Kings: Player Feedback Intelligence
 
-**[Open dashboard](https://honor-of-kings-feedback.meshedgrebe4.chatgpt.site)** · [One-page brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
+**[Open dashboard](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/)** · [One-page brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
 
 Independent portfolio project. Uses public US and UK App Store review feeds for the global Honor of Kings app from Tencent TiMi / Level Infinite. No affiliation or internal data. The App Store is the source; the default files do not contain review text, usernames, platform IDs or raw feed contents.
 
