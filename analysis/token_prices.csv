@@ -1,0 +1,13 @@
+storefront,currency,tokens,listed_price,observed_utc,source
+US,USD,23,0.29,2026-12-19,https://apps.apple.com/us/app/honor-of-kings/id1619254071
+US,USD,80,0.99,2026-12-19,https://apps.apple.com/us/app/honor-of-kings/id1619254071
+US,USD,240,2.99,2026-12-19,https://apps.apple.com/us/app/honor-of-kings/id1619254071
+US,USD,400,4.99,2026-12-19,https://apps.apple.com/us/app/honor-of-kings/id1619254071
+US,USD,800,9.99,2026-12-19,https://apps.apple.com/us/app/honor-of-kings/id1619254071
+US,USD,1200,14.99,2026-12-19,https://apps.apple.com/us/app/honor-of-kings/id1619254071
+UK,GBP,23,0.29,2026-12-19,https://apps.apple.com/gb/app/honor-of-kings/id1619254071
+UK,GBP,80,0.99,2026-12-19,https://apps.apple.com/gb/app/honor-of-kings/id1619254071
+UK,GBP,240,2.99,2026-12-19,https://apps.apple.com/gb/app/honor-of-kings/id1619254071
+UK,GBP,400,4.99,2026-12-19,https://apps.apple.com/gb/app/honor-of-kings/id1619254071
+UK,GBP,800,9.99,2026-12-19,https://apps.apple.com/gb/app/honor-of-kings/id1619254071
+UK,GBP,1200,14.99,2026-12-19,https://apps.apple.com/gb/app/honor-of-kings/id1619254071

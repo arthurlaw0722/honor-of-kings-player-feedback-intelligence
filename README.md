@@ -1,33 +1,37 @@
 # Honor of Kings: Player Feedback Intelligence
 
-**[Open dashboard](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/)** · [One-page brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
+**[Open dashboard](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/)** · [Original 100-review brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
 
-Independent portfolio project. Uses public US and UK App Store review feeds for the global Honor of Kings app from Tencent TiMi / Level Infinite. No affiliation or internal data. The App Store is the source; the default files do not contain review text, usernames, platform IDs or raw feed contents.
+Independent product analysis of Honor of Kings Global. The dashboard keeps three sources of evidence separate:
 
-## Results at a glance
+| Evidence | What it shows |
+| --- | --- |
+| **259 public App Store reviews** | 95 contained ranked or matchmaking language. Eight spot checks illustrate concrete themes and keyword misses, including how queue language can mean a design trade-off rather than a timed wait. |
+| **Six matched token packs** | US and UK listed prices, plus local-currency cost per 100 tokens. This is a listing snapshot, not a checkout or sales study. |
+| **Three simulated queue policies** | Identical synthetic arrivals replayed under tight, adaptive and open rating spreads. Compare match coverage, wait and lobby spread. No actual game telemetry or internal matchmaking formula is assumed. |
 
-- **36 of 100** sampled reviews mentioned matchmaking, the most common tracked topic. This is an investigation lead, not a player-wide rate.
-- A manual check of 12 commerce candidates separated a reported token top-up error from a complaint about cosmetic prices.
+## Data
+
+Five recent-review feed pages were requested per storefront on 19 December 2026. Records were deduplicated by source review ID; the retained UTC window is **7 July–8 December 2026** (US: 234; UK: 25). Counts are keyword mentions, not sentiment or population estimates. The exported data omit usernames, source review IDs and original text. The checked cases are selected examples, not a representative evaluation set.
+
+[Listings: US](https://apps.apple.com/us/app/honor-of-kings/id1619254071) · [UK](https://apps.apple.com/gb/app/honor-of-kings/id1619254071) · [Review feed: US](https://itunes.apple.com/us/rss/customerreviews/page=1/id=1619254071/sortby=mostrecent/json) · [UK](https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1619254071/sortby=mostrecent/json)
 
 ## Run locally
 
-Open `Honor-of-Kings-Player-Feedback.html` for the offline report. To rebuild it from the included snapshot:
-
-```bash
-python3 build.py
-python3 -m unittest -v
+```sh
+python3 analysis/build_dashboard.py
+python3 -m unittest discover -s analysis -v
+node analysis/queue_lab.test.js
 ```
 
-Python 3.9+, standard library only. The Python workflow validates IDs, dates, ratings and known topic labels, then counts distinct reviews per topic and storefront. `template.html` governs the report. The optional `--frozen-feeds` mode is only for the two original exact feed files; the code guards by hash because labels are tied to their original positions. Those files are deliberately not bundled.
+Open `index.html` in a browser. The build uses Python 3.9+ and the standard library; Node is only needed for the simulation tests. The frozen derived datasets are under [analysis/](analysis/). The original pilot artifacts are kept at the repository root.
 
-## Data provenance
+## Ranked queue log
 
-Captured 18 Dec 2026: first available page sorted by most recent for app ID 1619254071, 50 entries per storefront:
-- [US feed](https://itunes.apple.com/us/rss/customerreviews/page=1/id=1619254071/sortby=mostrecent/json)
-- [GB feed](https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1619254071/sortby=mostrecent/json)
+[Field protocol](analysis/field_protocol.md) · [Blank CSV](analysis/ranked_log_template.csv). No match observations are bundled. The local summarizer keeps cancelled and timed-out attempts separate, and reports matched-only wait percentiles by party size.
 
-Deduplicated on source review ID before assigning the namespaced sample keys. Feed dates are update dates, expressed in the local offset returned by the feed. Each included row is a derived record. A repeated download will return a moving sample, not reproduce these rows. Reviewers are self-selected; storefront is not residence and coverage periods differ. Do not interpret shares as prevalence in the player population.
+```sh
+python3 analysis/ranked_log.py path/to/your-observed-log.csv
+```
 
-## Topic rules and commerce audit
-
-Five multi-label indicator groups count mentions, not sentiment or confirmed defects. The English keyword rules have selected Chinese terms; multilingual coverage has not been measured. The broad English/selected multilingual commerce filter was checked manually. The audit separates price/value, transaction errors, content and reward design, general judgement, unrelated in-game resources and context-only spending. Only candidates surfaced by that filter were reviewed. Not a validated NLP model. No estimates of recall or agreement. In particular, review volume is not payment volume.
+Unofficial portfolio work; not affiliated with the game developer, publisher or Apple.

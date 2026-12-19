@@ -1,0 +1,9 @@
+sample_key,area,interpretation,what_is_not_established
+US-003,Rank mismatch,Reviewer describes different visible tiers across teams; the exact-phrase rank-gap rule missed it.,The posted account does not verify hidden skill or the opposing team's ranks.
+US-011,Party mismatch,Reviewer says a three-player party encountered a five-player party and also suspects bots in another mode.,Neither party sizes nor bot identities were independently verified.
+US-022,Top-up error,Brief Vietnamese-language report of a token top-up error.,Does not identify the channel or show whether a payment was charged.
+US-051,Monetisation false positive,Uses pay-to-win language to describe apparent match imbalance without naming a price or purchase.,Not evidence of a priced item or a failed checkout.
+US-121,Queue-language false positive,Mentions queue time as a possible design constraint while complaining about lane preference.,No reported wait duration.
+US-163,Hero feedback,Requests a specific hero buff and describes a solo versus duo communication difference.,One player report cannot establish character balance or usage rates.
+US-170,Wait perception,Reports longer waits after role-related penalties.,No timestamp or measured duration is provided.
+US-198,Premium skin price,Explicitly calls skin prices expensive and separately alleges bot use.,Does not document sales or prove the bot claim.
