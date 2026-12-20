@@ -1,8 +1,6 @@
 # Honor of Kings: Player Feedback Intelligence
 
-**[Open the Live Ops Desk](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/)** · [Executive decision brief](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/decision.html) · [Research and methodology](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/findings.html) · [Original 100-review brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
-
-The desk is an independent historical replay, not a Tencent system. Open a case, review the evidence and suggested owner, record a local decision, then export a Markdown handoff. The browser stores decisions locally; no shared backend, live game telemetry, corporate assignments or automatic case closures are simulated as real. The checkout case uses a verified historical offer and a later frozen pack snapshot to illustrate cash and top-up trade-offs, not actual player spend.
+**[Read the product case study](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/findings.html#case-study)** · [Executive decision brief](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/decision.html) · [Evidence explorer](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/findings.html#feedback)
 
 Independent product analysis of Honor of Kings Global. The report organises App Store reviews, community examples and published prices around ranked queues, heroes and cosmetics. Quantitative counts and qualitative cases keep their own denominators:
 
@@ -32,6 +30,10 @@ Public Apple recent-review feeds were collected on 19 December 2026 and deduplic
 
 [Listings: US](https://apps.apple.com/us/app/honor-of-kings/id1619254071) · [UK](https://apps.apple.com/gb/app/honor-of-kings/id1619254071) · [Review feed: US](https://itunes.apple.com/us/rss/customerreviews/page=1/id=1619254071/sortby=mostrecent/json) · [UK](https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1619254071/sortby=mostrecent/json)
 
+## Recent-window check
+
+A second capped App Store sample uses the same ranked and bot wording rules on review update dates from **9–19 December 2026 UTC**. Up to two publicly available feed pages per storefront were fetched on 21 December UTC+8 (20 December UTC), then filtered to that fixed window. Its [anonymous aggregates](analysis/recent_check.csv) are separate from the original 1,201 reviews. Apply the original rules unchanged with `python3 analysis/recent_check.py path/to/archived-feeds output.csv`. The expected names are storefront code and page, for example `us-1.json`. No review text or source IDs are stored. The sample tests whether a wording pattern appears later, not whether bot incidence changed.
+
 ## Run locally
 
 ```sh
@@ -39,7 +41,7 @@ python3 analysis/build_dashboard.py
 python3 analysis/build_decision.py
 python3 -m unittest discover -s analysis -v
 node analysis/queue_lab.test.js
-node --test analysis/live_ops.test.js
+node --test analysis/checkout_scenario.test.js
 node analysis/replay_sensitivity.js  # optional: regenerate the fixed-seed simulation table
 ```
 

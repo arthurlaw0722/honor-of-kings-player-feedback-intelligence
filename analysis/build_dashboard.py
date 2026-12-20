@@ -6,6 +6,7 @@ from decimal import Decimal, ROUND_HALF_UP
 import json
 from drivers import review_contrasts, cheapest, low_stars
 from pathlib import Path
+from recent_check import render as render_recent
 from ranked_diagnostics import annotation_counts, robustness_summary, rows_html, topic_rows
 from prepare_reviews import START, END, RULES, MARKETS
 
@@ -92,6 +93,7 @@ def build():
     html_doc=(ROOT/"dashboard_template.html").read_text(encoding="utf-8")
     specific, broad_only = annotation_counts(reviews)
     replacements={
+      "@@FRESH_CHECK@@":render_recent(read("recent_check.csv")),
       "@@SPECIFIC@@":specific, "@@BROAD_ONLY@@":broad_only, "@@TOPIC_ROWS@@":topic_rows(reviews),
       "@@ROBUSTNESS_ROWS@@":rows_html(reviews), "@@ROBUSTNESS_SUMMARY@@":robustness_summary(reviews),
       "@@N@@":f"{n:,}","@@MARKETS@@":markets,"@@MARKET_COUNTS@@":counts,"@@SOURCES@@":sources,
@@ -114,6 +116,5 @@ if __name__=="__main__":
     content=build()
     (ROOT.parent/"findings.html").write_text(content,encoding="utf-8")
     redirect='<!doctype html><html lang="en"><meta charset="utf-8"><title>Honor of Kings | Player Feedback Intelligence</title><meta http-equiv="refresh" content="0; url=findings.html"><a href="findings.html">Open the updated research report</a></html>'
-    # The Live Ops Desk is the hand-authored index; only legacy report aliases redirect.
-    for path in ("dashboard.html","report.html"):
+    for path in ("index.html","dashboard.html","report.html"):
         (ROOT.parent/path).write_text(redirect,encoding="utf-8")

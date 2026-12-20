@@ -17,16 +17,28 @@ h3{font-size:20px;margin-top:24px}.brief-list{padding-left:1.3rem;max-width:72ch
 @media print{body{background:white;color:#152521}.chart svg text,.chart svg .axis-label{fill:#152521}.label,.muted,small,header h1,a{color:#223832}header:before,nav,.jump{display:none}header{background:white;min-height:0}.takeaway{background:#edf4ee}.evidence{color:#132822}.evidence b{color:#322a1a}section.block{break-inside:auto}.chart{break-inside:avoid}main{padding:0}}
 
 .sensitivity table{min-width:550px}
+.scenario{border-block:1px solid var(--line);border-left:2px solid var(--accent);padding:14px 16px;margin:19px 0;background:#1a2724}.scenario-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.scenario-inputs label{display:grid;gap:4px;font-size:.8rem;color:var(--dim)}.scenario-inputs input,.scenario-inputs select{min-width:0;width:100%;background:#13201e;color:var(--ink);border:1px solid #66776c;padding:.5rem;border-radius:3px;font:inherit}.scenario #offer-result{font:650 .9rem/1.5 ui-monospace,monospace;color:var(--accent);overflow-wrap:anywhere}caption{text-align:left;color:var(--dim);padding:0 0 .6rem}@media(max-width:570px){.scenario-inputs{grid-template-columns:1fr}}
 </style>
 <main>
 <header>
-<nav><span>HONOR OF KINGS / PLAYER RESEARCH</span><a href="https://github.com/arthurlaw0722/honor-of-kings-player-feedback-intelligence">GitHub</a><a href="index.html">Live Ops Desk</a><a href="decision.html">Decision brief</a><a href="#ranked-evidence">Ranked diagnostic</a><a href="#method">About the data</a></nav>
-<div class="label">Product research · Global edition · December 2026</div>
+<nav><span>HONOR OF KINGS / PLAYER RESEARCH</span><a href="https://github.com/arthurlaw0722/honor-of-kings-player-feedback-intelligence">GitHub</a><a href="#case-study">Product case</a><a href="decision.html">Decision brief</a><a href="#ranked-evidence">Ranked diagnostic</a><a href="#method">About the data</a></nav>
+<div class="label">Independent product analytics · Global edition</div>
 <h1>Player Feedback<br>Intelligence</h1>
-<p>Ranked matchmaking, hero balance and the cost of cosmetics. Evidence from App Store reviews, community discussions and published price listings.</p>
+<p>An Honor of Kings product case study: investigate ranked trust without changing matchmaking blindly, and test cosmetic cost clarity before discounting.</p>
 <div class="evidence"><div><b>@@N@@</b><span>App Store reviews · 8 storefronts</span></div><div><b>6</b><span>Matched token packs</span></div><div><b>3</b><span>Simulated queue policies</span></div></div>
-<div class="jump"><a href="#brief">Findings</a><a href="#drivers">Why ranked feels unfair</a><a href="#ranked">Ranked queues</a><a href="#heroes">Heroes</a><a href="#pricing">Skins &amp; pricing</a><a href="#feedback">Evidence explorer</a></div>
+<div class="jump"><a href="#case-study">Start here</a><a href="#brief">Findings</a><a href="#drivers">Why ranked feels unfair</a><a href="#ranked">Ranked queues</a><a href="#heroes">Heroes</a><a href="#checkout-study">Skins &amp; pricing</a><a href="#feedback">Evidence explorer</a></div>
 </header>
+<section class="block" id="case-study">
+<div class="label">Product case study / Honor of Kings Global</div>
+<h2>Where should a game team intervene first?</h2>
+<p>Public feedback points to two very different decisions: how to protect trust in ranked play, and how to make cosmetic purchases easier to understand. The question is not which complaint gets the tallest bar. It is which recommendation still holds when we account for what the data can and cannot tell us.</p>
+<div class="tabwrap" tabindex="0"><table><caption>Priorities for a game team</caption><thead><tr><th scope="col">Decision</th><th scope="col">Why this action</th><th scope="col">What would change it</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#ranked">Ranked trust: investigate first</a></th><td>Bot and party wording tell us where to look. They do not identify bots or show that a wider queue would help.</td><td>If comparable quiet queues are materially slower, test widening in shadow. If party or visible-tier mismatch explains complaints at similar waits, prioritise parity instead.</td></tr>
+<tr><th scope="row"><a href="#checkout-study">Skin pricing: test a clearer checkout</a></th><td>For the same historical skin, token requirement, cash due and number of top-ups tell different stories. The display can be tested without cutting the price.</td><td>If comprehension improves without a misleading quote, continue. If comprehension stays flat and the checkout is already clear, investigate actual price or offer design.</td></tr>
+<tr><th scope="row"><a href="#heroes">Hero balance: keep on watch</a></th><td>Product changes based on reviews alone risk overreacting to specific matchups and ranks.</td><td>Act only if patch-aligned win, pick and ban rates converge on the same issue within relevant rank and role groups.</td></tr>
+</tbody></table></div>
+<p class="muted">Independent portfolio study. Review counts describe the public review sample, not the full player base. Ranked telemetry, checkout transactions and internal service metrics were not available.</p>
+</section>
 <section class="block" id="brief"><div class="label">Executive brief</div><h2>What the evidence supports</h2>
 <ol class="brief-list">
 <li><strong>Investigate ranked queues first.</strong> Bot references and solo/premade wording cluster in ranked feedback. That points first to trust in lobby composition, not simply slow queues.</li>
@@ -45,6 +57,7 @@ h3{font-size:20px;margin-top:24px}.brief-list{padding-left:1.3rem;max-width:72ch
 <div class="takeaway" id="ranked-evidence"><strong>Ranked diagnostic: classify the issue before changing the queue</strong><p>Only <b>@@SPECIFIC@@ of @@MM@@</b> ranked-tagged reviews matched any of the four specific rules below. The other <b>@@BROAD_ONLY@@</b> are unresolved by these rules, not complaints with no underlying cause. One reviewed example describes mismatched visible tiers without matching the exact rank-gap phrase. Do not prioritise or dismiss a driver based on keyword counts alone.</p></div>
 <div class="tabwrap" tabindex="0"><table><caption>What the present rules detected among ranked-tagged reviews (categories can overlap)</caption><thead><tr><th scope="col">Signal</th><th scope="col">Ranked-tagged reviews</th></tr></thead><tbody>@@TOPIC_ROWS@@</tbody></table></div>
 <details><summary>Does the bot wording result depend on one storefront?</summary><p>@@ROBUSTNESS_SUMMARY@@ This is a useful signal to investigate, not a measurement of bots or a causal explanation for low ratings. Use the low-rating comparison above as a separate check.</p><div class="tabwrap" tabindex="0"><table><caption>Bot wording: one-storefront-at-a-time sensitivity</caption><thead><tr><th scope="col">Scope</th><th scope="col">Ranked-tagged</th><th scope="col">Other reviews</th><th scope="col">Raw gap</th></tr></thead><tbody>@@ROBUSTNESS_ROWS@@</tbody></table></div></details>
+@@FRESH_CHECK@@
 <h3>How to tell competing explanations apart</h3>
 <div class="tabwrap" tabindex="0"><table><thead><tr><th scope="col">Hypothesis</th><th scope="col">What to compare</th><th scope="col">What would change the decision</th></tr></thead><tbody>
 <tr><th scope="row">Sparse queues drive long waits</th><td>Within one region, rank band and patch, compare busy and quiet blocks for the same party size. Report matched-only P90 and match coverage together.</td><td>If wait rises only in quiet periods, trial widening in shadow there, not globally. Drop the hypothesis if comparable blocks show no wait gap.</td></tr>
@@ -87,6 +100,17 @@ h3{font-size:20px;margin-top:24px}.brief-list{padding-left:1.3rem;max-width:72ch
 <details open><summary>Six packs: local prices and unit costs</summary><div class="tabwrap" tabindex="0"><table><thead><tr><th>Tokens</th><th>US listed (USD)</th><th>UK listed (GBP)</th><th>USD / 100 tokens</th><th>GBP / 100 tokens</th></tr></thead><tbody>@@PRICE@@</tbody></table></div></details>
 <p class="muted">Snapshot 19 December 2026. Unit values are rounded to three decimals. The display does not adjust for FX, country-specific taxes, promotions or affordability. Listed amounts are not checkout totals or proof of conversion, willingness to pay, channel acceptance or sales. <a href="https://apps.apple.com/us/app/honor-of-kings/id1619254071">US App Store</a> · <a href="https://apps.apple.com/gb/app/honor-of-kings/id1619254071">UK App Store</a></p>
 </section>
+<section class="block prices" id="checkout-study">
+<div class="label">Case 02 / Commerce decision</div><h2>Would a clearer checkout change what players understand?</h2>
+<p><b>Decision:</b> test a clearer total-due display on one comparable direct-sale skin before changing the offer price. The real case is Augran – Lord of Mysteries. The <a href="https://press.levelinfinite.com/en/CELEBRATE-TEAM-SPIRIT-WITH-THE-HONOR-OF-KINGS-BONDS-UPDATE-AND-EXPLORE">publisher’s announcement</a> listed 990 tokens during the introduction and 1,688 afterwards for the same skin. The price changed; no public data measures what players actually spent or understood.</p>
+<div class="tabwrap" tabindex="0"><table><caption>Same skin, different cash and purchase friction. Illustration using a later UK pack snapshot and an empty wallet.</caption><thead><tr><th scope="col">Token requirement</th><th scope="col">Best basket, at most 2 purchases</th><th scope="col">Best basket, at most 4</th><th scope="col">Cheapest within 24</th></tr></thead><tbody>
+<tr><th scope="row">990 tokens</th><td>£12.98 · 2 purchases · 50 left</td><td>£12.96 · 4 purchases · 50 left</td><td>£12.34 · 16 purchases · 5 left</td></tr>
+<tr><th scope="row">1,688 tokens</th><td>£24.98 · 2 purchases · 312 left</td><td>£21.26 · 4 purchases · 15 left</td><td>£20.96 · 24 purchases · 4 left</td></tr>
+</tbody></table></div>
+<p><b>Why the choice matters:</b> for the later offer, four purchases save £3.72 versus two. Going from four to 24 saves only another 30p. A product team should show cash and top-ups together, rather than automatically steering players to the mathematical minimum.</p>
+<div class="scenario"><h3>Explore the cash scenario</h3><div class="scenario-inputs"><label>Historical offer <select id="offer-case"><option value="1688">1,688 tokens</option><option value="990">990 tokens</option></select></label><label>Wallet balance <input id="offer-balance" type="number" min="0" max="100000" step="1" inputmode="numeric" value="0"></label><label>Maximum purchases <select id="offer-limit"><option value="1">1 purchase</option><option value="2" selected>2 purchases</option><option value="4">4 purchases</option><option value="24">24 purchases</option></select></label></div><p id="offer-result" role="status">£24.98 · 2 purchases · 312 tokens left</p><p class="muted">Frozen UK pack prices; duplicate purchases assumed possible; excludes bonuses, fees and taxes. This is not an historical or current checkout quote.</p></div>
+<h3>What we would test</h3><p>Randomly show consenting adults an identical offer and balance. Keep the price and expiry fixed. The control shows tokens; the treatment adds the exact cash due, top-ups required and leftover wallet balance. Measure correct cash predictions and time to answer before asking whether they would buy. If the screen underquotes real checkout, stop, even if intent rises. Conversion, refunds and abandonment belong to a later live test, not this comprehension study.</p>
+</section>
 <section class="block" id="feedback">
 <div class="label">Observed · Review text</div>
 <h2>Evidence explorer</h2>
@@ -103,6 +127,16 @@ h3{font-size:20px;margin-top:24px}.brief-list{padding-left:1.3rem;max-width:72ch
 <p>Recent-review feed pages from eight storefronts, de-duplicated by source review ID. The date filter is <strong>@@FROM@@ to @@TO@@</strong> UTC inclusive. Some feeds hit their page caps before the start date, so this is not a complete year of reviews or a like-for-like market comparison. Text rules are primarily English, with selected Chinese, Indonesian, Malay and Vietnamese terms; language-specific coverage is unmeasured. Eight selected pilot examples are qualitative checks, not a gold-labelled test set. No reviewer names or raw text are published.</p>
 <details><summary>App Store sources and sample counts</summary><ul>@@SOURCES@@</ul></details>
 </section>
+<section class="block" id="team-handoff">
+<div class="label">Product handoff / from evidence to decision</div>
+<h2>What I would bring to the next product review</h2>
+<div class="tabwrap" tabindex="0"><table><caption>Specific requests and decision rules, not a simulated ticketing system</caption><thead><tr><th scope="col">Team</th><th scope="col">Minimum evidence needed</th><th scope="col">Decision</th></tr></thead><tbody>
+<tr><th scope="row">Matchmaking + Game Data</th><td>Attempt-level starts and end states, region and time block, patch, visible tier and party size; no account IDs needed for this comparison. Separate matched, cancelled and timed-out attempts.</td><td>Replay identical arrivals before changing policy. Review P90, match coverage, and wide visible-tier lobbies together, including the solo segment. If faster queues lose coverage or increase wide lobbies beyond the pre-agreed guardrail, hold.</td></tr>
+<tr><th scope="row">Player Support</th><td>A blinded audit of broad ranked labels and otherwise untagged reviews, split by suspected bots, party mismatch, visible rank gaps and explicit wait issues. Log abstentions, disagreements and cases where several issues coexist.</td><td>If more precise labels overturn the ranking of drivers, change the investigation order, not the historical data.</td></tr>
+<tr><th scope="row">Commerce + UX Research</th><td>One offer with verified eligibility, wallet balance, payable local amount and expiry. Get a comprehension baseline before sizing the test.</td><td>Test the total-due design before a discount. If accuracy does not improve, test a different hypothesis; do not claim the problem is solved.</td></tr>
+</tbody></table></div>
+<p><a href="decision.html">Read the executive decision memo ↗</a> · <a href="https://github.com/arthurlaw0722/honor-of-kings-player-feedback-intelligence">Inspect the data and code ↗</a></p>
+</section>
 <section class="block" id="conclusion">
 <div class="label">Product judgement</div>
 <h2>Conclusion</h2>
@@ -111,6 +145,7 @@ h3{font-size:20px;margin-top:24px}.brief-list{padding-left:1.3rem;max-width:72ch
 <p><strong>Make skin acquisition cost easier to predict before discounting tokens.</strong> The six shared pack sizes have similar unit costs within each storefront. The more consequential question is how many tokens a player must spend, and whether they can see that before committing. Test a clear total-cost display on a comparable event before revisiting pack prices.</p>
 </section>
 <footer><small>Independent portfolio research. Unaffiliated with Tencent, TiMi, Level Infinite or Apple. Cover: original, unofficial fan illustration inspired by game heroes. <a href="Honor-of-Kings-Player-Feedback.pdf">Archive: original 100-review pilot PDF</a>.</small></footer>
+<script defer src="analysis/checkout_scenario.js"></script>
 </main>
 <script>
 const market=document.querySelector("#review-market");
