@@ -114,5 +114,6 @@ if __name__=="__main__":
     content=build()
     (ROOT.parent/"findings.html").write_text(content,encoding="utf-8")
     redirect='<!doctype html><html lang="en"><meta charset="utf-8"><title>Honor of Kings | Player Feedback Intelligence</title><meta http-equiv="refresh" content="0; url=findings.html"><a href="findings.html">Open the updated research report</a></html>'
-    for path in ("index.html","dashboard.html","report.html"):
+    # The Live Ops Desk is the hand-authored index; only legacy report aliases redirect.
+    for path in ("dashboard.html","report.html"):
         (ROOT.parent/path).write_text(redirect,encoding="utf-8")

@@ -1,6 +1,8 @@
 # Honor of Kings: Player Feedback Intelligence
 
-**[Executive decision brief](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/decision.html)** · [Open research report](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/findings.html) · [Original 100-review brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
+**[Open the Live Ops Desk](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/)** · [Executive decision brief](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/decision.html) · [Research and methodology](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/findings.html) · [Original 100-review brief (PDF)](Honor-of-Kings-Player-Feedback.pdf)
+
+The desk is an independent historical replay, not a Tencent system. Open a case, review the evidence and suggested owner, record a local decision, then export a Markdown handoff. The browser stores decisions locally; no shared backend, live game telemetry, corporate assignments or automatic case closures are simulated as real. The checkout case uses a verified historical offer and a later frozen pack snapshot to illustrate cash and top-up trade-offs, not actual player spend.
 
 Independent product analysis of Honor of Kings Global. The report organises App Store reviews, community examples and published prices around ranked queues, heroes and cosmetics. Quantitative counts and qualitative cases keep their own denominators:
 
@@ -37,10 +39,11 @@ python3 analysis/build_dashboard.py
 python3 analysis/build_decision.py
 python3 -m unittest discover -s analysis -v
 node analysis/queue_lab.test.js
+node --test analysis/live_ops.test.js
 node analysis/replay_sensitivity.js  # optional: regenerate the fixed-seed simulation table
 ```
 
-Open `findings.html` in a browser. The build uses Python 3.9+ and the standard library; Node is only needed for the simulation tests. The frozen derived datasets are under [analysis/](analysis/). The original pilot artifacts are kept at the repository root.
+Use `python3 -m http.server 8000` at the repository root and open `http://localhost:8000/`. The full research report remains at `findings.html`. The build uses Python 3.9+ and the standard library; Node is only needed for the simulation tests. The frozen derived datasets are under [analysis/](analysis/). The original pilot artifacts are kept at the repository root.
 
 ## How the findings were tested
 
