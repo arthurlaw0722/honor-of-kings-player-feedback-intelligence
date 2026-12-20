@@ -46,6 +46,16 @@ Open `findings.html` in a browser. The build uses Python 3.9+ and the standard l
 
 Ranked-tagged vs other reviews are compared by theme, both raw and standardised to a shared storefront / text-length mix. The queue experiment tests three arrival densities with 12 reproducible paired seeds at each density. The price sensitivity example uses a discrete least-cost repeat-pack calculation; token requirements are hypothetical, not measured draw outcomes.
 
+## Ranked issue audit
+
+[Ranked diagnostic](https://arthurlaw0722.github.io/honor-of-kings-player-feedback-intelligence/findings.html#ranked-evidence) separates reported issues, robustness checks, synthetic replays and measurements still to collect.
+
+```sh
+python3 analysis/ranked_diagnostics.py /path/to/new-private-audit-folder
+```
+
+The command selects 120 distinct IDs with a fixed seed (30 specific, 45 broad-only, 45 untagged) and shuffles the blind label sheet. The crosswalk keeps sample sizes and denominators separate. Keep it away from labelers until coding is complete. The sample is **not already labelled** and the public snapshot omits original comments; use the original source snapshot where available, without substituting unrelated reviews under old IDs. Do not commit raw review text or player identifiers. Mark unavailable source records separately. Estimate population rates only with stratum weights and account for missing labels; do not pool the deliberately disproportionate sample as if it were a simple random draw.
+
 ## Ranked queue log
 
 [Field protocol](analysis/field_protocol.md) · [Blank CSV](analysis/ranked_log_template.csv). No match observations are bundled. The local summarizer keeps cancelled and timed-out attempts separate, and reports matched-only wait percentiles by party size.

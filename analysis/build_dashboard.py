@@ -6,6 +6,7 @@ from decimal import Decimal, ROUND_HALF_UP
 import json
 from drivers import review_contrasts, cheapest, low_stars
 from pathlib import Path
+from ranked_diagnostics import annotation_counts, robustness_summary, rows_html, topic_rows
 from prepare_reviews import START, END, RULES, MARKETS
 
 ROOT=Path(__file__).resolve().parent
@@ -89,7 +90,10 @@ def build():
     gbp=[(q,k) for q,_,k in items]
     t1,t2=cheapest(1200,gbp),cheapest(1600,gbp)
     html_doc=(ROOT/"dashboard_template.html").read_text(encoding="utf-8")
+    specific, broad_only = annotation_counts(reviews)
     replacements={
+      "@@SPECIFIC@@":specific, "@@BROAD_ONLY@@":broad_only, "@@TOPIC_ROWS@@":topic_rows(reviews),
+      "@@ROBUSTNESS_ROWS@@":rows_html(reviews), "@@ROBUSTNESS_SUMMARY@@":robustness_summary(reviews),
       "@@N@@":f"{n:,}","@@MARKETS@@":markets,"@@MARKET_COUNTS@@":counts,"@@SOURCES@@":sources,
       "@@MM@@":str(sum(int(r["ranked_matchmaking"]) for r in reviews)),
       "@@DIAGNOSTIC@@":diagnostic_rows, "@@STRATA_N@@":str(bot["common"]),
